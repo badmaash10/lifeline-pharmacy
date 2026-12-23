@@ -23,7 +23,6 @@ a{color:inherit}
 </style>
 </head>
 <body>
-
 <style>
 .bar{position:sticky;top:0;z-index:20;background:rgba(11,46,39,.92);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid rgba(255,255,255,.08)}
 .bar .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
@@ -34,16 +33,24 @@ a{color:inherit}
 .nav a{color:rgba(255,255,255,.78);text-decoration:none;font-size:14px;font-weight:600;padding:8px 12px;border-radius:8px}
 .nav a:hover{color:#fff;background:rgba(255,255,255,.08)}
 .callb{display:inline-flex;align-items:center;gap:8px;background:var(--glow);color:var(--deep);font-weight:700;font-size:14px;text-decoration:none;padding:9px 16px;border-radius:999px}
-@media (max-width:760px){.nav{display:none}}
+.right{display:flex;align-items:center;gap:10px}
+.mbtn{display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:14px;font-weight:700;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:9px 15px;cursor:pointer;min-height:42px}
+.mbtn:hover{background:rgba(255,255,255,.14)}
+.menu{position:absolute;right:20px;top:68px;width:min(300px,calc(100vw - 40px));background:#fff;border-radius:18px;box-shadow:0 24px 60px -12px rgba(0,0,0,.45);padding:8px;display:none}
+.menu.open{display:block}
+.menu a{display:flex;justify-content:space-between;align-items:center;padding:13px 14px;border-radius:12px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15.5px}
+.menu a:hover{background:var(--mint)}
+.menu a.cur{background:var(--mint);color:var(--brand)}
+.menu a small{color:var(--faint);font-weight:500;font-size:13px}
+.bar .wrap{position:relative}
+@media (max-width:480px){.callb span{display:none}.callb{padding:10px}}
 </style>
 <div style="background:#3ddc97;color:#0b2e27;text-align:center;font-size:13px;font-weight:700;padding:7px 12px">Demo website. Licence numbers, pharmacist, phone and prices are sample data.</div>
 <header class="bar">
   <div class="wrap">
-    <a class="mark" href="#top"><span class="cross" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 2h6v7h7v6h-7v7H9v-7H2V9h7z" fill="#0b2e27"/></svg></span>Lifeline Pharmacy</a>
-    <nav class="nav" aria-label="Sections">
-      <a href="#store">Store</a><a href="#pharmacist">Pharmacist</a><a href="#medicines">Medicines</a>
-    </nav>
-    <a class="callb" id="callTop" href="#" hidden><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span></span></a>
+    <a class="mark" href="index.html"><span class="cross" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 2h6v7h7v6h-7v7H9v-7H2V9h7z" fill="#0b2e27"/></svg></span>Lifeline Pharmacy</a>
+    <div class="right"><a class="callb" id="callTop" data-tel href="#" hidden><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span></span></a><button class="mbtn" id="mbtn" aria-expanded="false" aria-controls="menu"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button></div><nav class="menu" id="menu" aria-label="Pages"><a href="index.html" class="cur" aria-current="page">Home<small>Overview</small></a><a href="store.html" class="">Store details<small>Licences & address</small></a><a href="pharmacist.html" class="">Pharmacist<small>Registered pharmacist</small></a><a href="medicines.html" class="">Medicines<small>Price list</small></a><a href="contact.html" class="">Contact<small>Call, visit, hours</small></a></nav>
+    
   </div>
 </header>
 
@@ -91,11 +98,11 @@ a{color:inherit}
       <div class="facts">
         <div><b>15 min</b><span>Local delivery</span></div>
         <div><b>B. Pharma</b><span>Pharmacist in charge</span></div>
-        <div><b id="countBig">89</b><span>Medicines listed</span></div>
+        <div><b id="countBig">40</b><span>Medicines listed</span></div>
       </div>
       <div class="cta">
-        <a class="btn p" href="#medicines">Browse medicines</a>
-        <a class="btn g" href="#store">Store details</a>
+        <a class="btn p" href="medicines.html">Browse medicines</a>
+        <a class="btn g" href="store.html">Store details</a>
       </div>
     </div>
 
@@ -113,144 +120,13 @@ a{color:inherit}
   </div>
 </section>
 
-<style>
-.sec{padding:72px 0 0}
-.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
-.kick{font-size:13px;font-weight:700;color:var(--brand);margin-bottom:6px}
-h2{font-size:clamp(28px,4vw,38px);line-height:1.1;font-weight:800;letter-spacing:-.03em}
-.sub{color:var(--soft);font-size:16px;max-width:36em}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 1px 2px rgba(13,31,27,.04),0 12px 32px -18px rgba(13,31,27,.18)}
-.dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-.dl div{padding:22px 26px;border-bottom:1px solid var(--line)}
-.dl div:nth-child(odd){border-right:1px solid var(--line)}
-.dl div.full{grid-column:1/-1;border-right:0}
-.dl div:last-child{border-bottom:0}
-.dl dt{font-size:13px;font-weight:600;color:var(--soft);margin-bottom:5px;display:flex;align-items:center;gap:8px}
-.dl dt svg{color:var(--brand);flex:none}
-.dl dd{font-size:16.5px;font-weight:600;line-height:1.45}
-.dl dd small{display:block;font-size:13.5px;font-weight:500;color:var(--soft);margin-top:3px}
-.dl dd a{color:var(--brand);text-decoration:none}
-.tag{display:inline-block;font-size:12px;font-weight:700;color:var(--brand);background:var(--mint);border-radius:6px;padding:2px 8px;margin-right:8px;vertical-align:2px}
-@media (max-width:700px){.dl{grid-template-columns:1fr}.dl div{border-right:0!important;padding:18px 20px}}
-</style>
-<section class="sec" id="store">
-  <div class="wrap">
-    <div class="head">
-      <div><div class="kick">Store</div><h2>Medical store details</h2></div>
-      <p class="sub">Sample details. Replace with the store's licence records.</p>
-    </div>
-    <dl class="panel dl">
-      <div><dt>Firm name</dt><dd>Lifeline Pharmacy</dd></div>
-      <div><dt>Proprietor / licensee</dt><dd>Proprietor name<small>Proprietorship</small></dd></div>
-      <div><dt>Drug licence, Form 20</dt><dd class="mono">RLF20UP20XXXXXXX<small style="font-family:'Plus Jakarta Sans',sans-serif">Drugs other than Schedules C, C(1) and X</small></dd></div>
-      <div><dt>Drug licence, Form 21</dt><dd class="mono">RLF21UP20XXXXXXX<small style="font-family:'Plus Jakarta Sans',sans-serif">Schedule C and C(1) drugs, excluding Schedule X</small></dd></div>
-      <div><dt>Licence validity</dt><dd>Sample validity</dd></div>
-      <div><dt>File no. / Site ID</dt><dd class="mono">UP/RL/F19/20XX/XXXXX<small style="font-family:'IBM Plex Mono',monospace">UP00XXXXX</small></dd></div>
-      <div class="full"><dt>Licensing authority</dt><dd>Food Safety and Drug Administration, Meerut Division, Uttar Pradesh</dd></div>
-      <div class="full" id="addrRow"><dt>Premises address</dt><dd>Shop No. XX, Sector 75, Noida, Gautam Buddha Nagar, Uttar Pradesh 201301</dd></div>
-      <div class="full" id="contactRow" hidden><dt>Contact number</dt><dd><a id="callRow" href="#"></a></dd></div>
-    </dl>
-  </div>
-</section>
-
-<style>
-.ph{display:grid;grid-template-columns:auto minmax(0,1fr);gap:32px;padding:28px;align-items:center}
-.ph-img{position:relative}
-.ph-img img{width:168px;height:168px;object-fit:cover;object-position:50% 30%;border-radius:20px;display:block;background:var(--mint)}
-.ph-img .chk{position:absolute;right:-8px;bottom:-8px;width:36px;height:36px;border-radius:50%;background:var(--brand);border:4px solid #fff;display:grid;place-items:center;color:#fff}
-.ph h3{font-size:clamp(24px,3vw,30px);font-weight:800;letter-spacing:-.02em;line-height:1.15}
-.ph .role{color:var(--brand);font-weight:700;font-size:14.5px;margin-top:4px}
-.ph-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
-.ph-grid div{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
-.ph-grid span{display:block;font-size:12.5px;color:var(--soft);font-weight:600;margin-bottom:3px}
-.ph-grid b{font-size:15px;font-weight:700}
-@media (max-width:760px){.ph{grid-template-columns:1fr;gap:22px;padding:22px}.ph-grid{grid-template-columns:1fr}.ph-img img{width:132px;height:132px}}
-</style>
-<section class="sec" id="pharmacist">
-  <div class="wrap">
-    <div class="head">
-      <div><div class="kick">Pharmacist</div><h2>Registered pharmacist in charge</h2></div>
-      <p class="sub">Named on both drug licences as the qualified person in charge of the store.</p>
-    </div>
-    <div class="panel ph">
-      <div class="ph-img">
-        <div style="width:168px;height:168px;border-radius:20px;background:linear-gradient(140deg,#0f6b55,#0b2e27);color:#fff;display:grid;place-items:center;font-size:54px;font-weight:800" role="img" aria-label="Pharmacist photo placeholder">PN</div>
-        <span class="chk" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
-      </div>
-      <div>
-        <h3>Pharmacist Name</h3>
-        <div class="role">Registered Pharmacist, B. Pharma</div>
-        <div class="ph-grid">
-          <div><span>UP Pharmacy Council reg. no.</span><b class="mono">REG/XXXXXX/XXXXXXX</b></div>
-          <div><span>Registration valid till</span><b>Sample date</b></div>
-          <div><span>Qualification</span><b>B. Pharma</b></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<style>
-.tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--line)}
-.seg{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px}
-.seg::-webkit-scrollbar{display:none}
-.seg button{flex:none;font:inherit;font-size:14px;font-weight:600;color:var(--soft);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:8px 15px;cursor:pointer;min-height:40px}
-.seg button:hover{color:var(--ink)}
-.seg button.on{background:var(--deep);border-color:var(--deep);color:#fff}
-.seg button i{font-style:normal;opacity:.6;margin-left:4px;font-weight:500}
-.srch{position:relative;flex:1 1 260px;max-width:340px}
-.srch svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--faint);pointer-events:none}
-.srch input{width:100%;font:inherit;font-size:16px;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:11px 14px 11px 42px;color:var(--ink);min-height:46px}
-.srch input:focus,select:focus,.seg button:focus-visible,.pg button:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
-.mt{width:100%;border-collapse:collapse;font-size:15.5px}
-.mt th{text-align:left;font-size:12.5px;font-weight:700;color:var(--soft);padding:12px 20px;background:#fafcfb;border-bottom:1px solid var(--line)}
-.mt td{padding:14px 20px;border-bottom:1px solid var(--line);vertical-align:middle}
-.mt tbody tr{transition:background .15s}
-.mt tbody tr:hover{background:#f7fbf9}
-.mt td.n{color:var(--faint);font-size:13.5px;width:56px;font-variant-numeric:tabular-nums}
-.mt td.nm{font-weight:600}
-.ft{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:3px 9px;white-space:nowrap}
-.ft.Tab{background:#e7f3ee;color:#0f6b55}.ft.Cap{background:#e8effb;color:#2954a3}.ft.Syp{background:#fdf1e4;color:#a5580f}.ft.Inj{background:#fbe9ee;color:#a72d52}.ft.Sachet{background:#f1ecfa;color:#6342a6}
-.r{text-align:right!important;white-space:nowrap}
-.mt td.r{font-weight:700;font-variant-numeric:tabular-nums}
-.pg{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 20px;font-size:14px;color:var(--soft)}
-.pg select{font:inherit;font-size:14px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 8px;margin-left:6px}
-.pg .btns{display:flex;gap:8px}
-.pg button{font:inherit;font-size:14px;font-weight:700;color:var(--deep);background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 16px;cursor:pointer;min-height:42px}
-.pg button:hover:not(:disabled){border-color:var(--deep)}
-.pg button:disabled{opacity:.4;cursor:default}
-.empty{padding:44px 20px;text-align:center;color:var(--soft)}
-.disc{font-size:13px;color:var(--faint);margin-top:14px}
-@media (max-width:600px){.mt th:nth-child(1),.mt td.n{display:none}.mt th,.mt td{padding:13px 16px}.srch{max-width:none}.mt{font-size:15px}.nmw{display:flex;flex-direction:column;gap:5px;align-items:flex-start}.mt th:nth-child(3),.mt td.fc{display:none}}
-@media (min-width:601px){.nmw .ft{display:none}}
-</style>
-<section class="sec" id="medicines">
-  <div class="wrap">
-    <div class="head">
-      <div><div class="kick">Medicines</div><h2>Medicine details</h2></div>
-      <p class="sub" id="medSub">Search by name or filter by form.</p>
-    </div>
-    <div class="panel" style="overflow:hidden">
-      <div class="tools">
-        <div class="seg" role="group" aria-label="Filter by form" id="seg"></div>
-        <label class="srch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="q" placeholder="Search medicine" aria-label="Search medicine" autocomplete="off"></label>
-      </div>
-      <table class="mt">
-        <thead><tr><th>#</th><th>Item name</th><th>Form</th><th class="r">Price</th></tr></thead>
-        <tbody id="tb"></tbody>
-      </table>
-      <div class="empty" id="empty" hidden>No medicine matches your search.</div>
-      <div class="pg">
-        <label>Show<select id="per"><option value="25">25</option><option value="50" selected>50</option><option value="100">100</option><option value="all">All</option></select></label>
-        <span id="info"></span>
-        <div class="btns"><button id="prev">Previous</button><button id="next">Next</button></div>
-      </div>
-    </div>
-    <p class="disc">Sample medicines and prices for demo purposes. Prescription medicines are dispensed only against a valid prescription.</p>
-  </div>
-</section>
-
-<style>
+<style>.qk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding:56px 0 0}.qk a{display:block;background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;text-decoration:none;color:var(--ink);transition:transform .15s,box-shadow .15s}.qk a:hover{transform:translateY(-2px);box-shadow:0 16px 32px -18px rgba(13,31,27,.3)}.qk .ic{width:42px;height:42px;border-radius:12px;background:var(--mint);color:var(--brand);display:grid;place-items:center;margin-bottom:14px}.qk b{display:block;font-size:17px;font-weight:800;letter-spacing:-.01em}.qk span{display:block;color:var(--soft);font-size:14px;margin-top:4px}.qk em{font-style:normal;color:var(--brand);font-weight:700;font-size:14px;display:inline-block;margin-top:12px}@media(max-width:900px){.qk{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.qk{grid-template-columns:1fr}}</style>
+<div class="wrap qk">
+<a href="medicines.html"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="8" width="18" height="8" rx="4" transform="rotate(-45 12 12)"/><path d="m8.5 8.5 7 7"/></svg></div><b>Medicines</b><span>Search the price list by name or form.</span><em>Browse list →</em></a>
+<a href="store.html"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div><b>Store details</b><span>Drug licences, authority and address.</span><em>View details →</em></a>
+<a href="pharmacist.html"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></div><b>Pharmacist</b><span>Registered pharmacist in charge.</span><em>Meet pharmacist →</em></a>
+<a href="contact.html"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></div><b>Contact</b><span>Call, visit or check opening hours.</span><em>Get in touch →</em></a>
+</div><style>
 footer{background:var(--deep);color:rgba(255,255,255,.7);margin-top:80px;font-size:14px}
 footer .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:32px;padding-top:48px;padding-bottom:36px}
 footer h4{color:#fff;font-size:14px;font-weight:700;margin-bottom:10px}
@@ -263,7 +139,7 @@ footer .mono{font-size:13px;color:rgba(255,255,255,.82)}
 <footer>
   <div class="wrap">
     <div>
-      <a class="mark" href="#top"><span class="cross" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 2h6v7h7v6h-7v7H9v-7H2V9h7z" fill="#0b2e27"/></svg></span>Lifeline Pharmacy</a>
+      <a class="mark" href="index.html"><span class="cross" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 2h6v7h7v6h-7v7H9v-7H2V9h7z" fill="#0b2e27"/></svg></span>Lifeline Pharmacy</a>
       <p>Sector 75, Noida, Uttar Pradesh 201301</p>
       <p id="footPhone" hidden></p>
     </div>
@@ -281,58 +157,16 @@ footer .mono{font-size:13px;color:rgba(255,255,255,.82)}
 
 <script>
 {
-// Set the store's phone number here (10 digits). Leave empty to hide call buttons.
 const PHONE = "9800000000";
-
-const $ = id => document.getElementById(id);
-if (PHONE) {
-  const t = $('callTop'); t.href = 'tel:+91' + PHONE; t.querySelector('span').textContent = PHONE; t.hidden = false;
-  const r = $('callRow'); r.href = 'tel:+91' + PHONE; r.textContent = '+91 ' + PHONE; $('contactRow').hidden = false;
-  const f = $('footPhone'); f.textContent = 'Phone: +91 ' + PHONE; f.hidden = false;
-}
-$('yr').textContent = new Date().getFullYear();
-
-const MEDS = [["Tab","Dolo 650",33.6],["Tab","Crocin Advance",21.0],["Tab","Calpol 500",15.5],["Tab","Combiflam",46.5],["Tab","Allegra 120",229.0],["Tab","Cetzine 10",19.5],["Tab","Montair LC",265.0],["Tab","Pan 40",168.0],["Tab","Pantocid DSR",219.0],["Cap","Omez 20",68.0],["Tab","Azithral 500",132.0],["Tab","Augmentin 625 Duo",223.0],["Tab","Glycomet GP 1",142.0],["Tab","Telma 40",238.0],["Tab","Amlong 5",98.0],["Tab","Ecosprin 75",5.5],["Tab","Thyronorm 50",182.0],["Tab","Shelcal 500",129.0],["Cap","Becosules",48.0],["Tab","Limcee 500",25.0],["Cap","Evion 400",38.0],["Tab","Neurobion Forte",42.0],["Syp","Benadryl DR",128.0],["Syp","Ascoril LS",134.0],["Syp","Grilinctus",122.0],["Syp","Digene Mint",172.0],["Syp","Cremaffin Plus",265.0],["Syp","Zincovit",125.0],["Sachet","Electral",22.0],["Sachet","ORS Apple",25.0],["Sachet","Eno Lemon",10.0],["Sachet","Isabgol 100g",160.0],["Inj","Pantop 40",62.0],["Inj","Ondem 4",18.0],["Inj","Dexona",8.0],["Inj","Monocef 1g",68.0],["Inj","Voveran",14.0],["Tab","Meftal Spas",48.0],["Tab","Sinarest",62.0],["Tab","Vicks Action 500",48.0]].map((m,i)=>({id:i+1,form:m[0],name:m[1],price:m[2]}));
-
-const FORMS = {Tab:"Tablet",Cap:"Capsule",Syp:"Syrup",Inj:"Injection",Sachet:"Sachet"};
-const PLUR = {All:"All",Tab:"Tablets",Cap:"Capsules",Syp:"Syrups",Inj:"Injections",Sachet:"Sachets"};
-const st = {q:"",form:"All",per:50,page:1};
-const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const fmt = n => "₹" + n.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
-
-$('countBig').textContent = MEDS.length;
-$('medSub').textContent = MEDS.length + " items listed. Search by name or filter by form.";
-
-const seg = $('seg');
-seg.innerHTML = Object.keys(PLUR).map(f=>{
-  const c = f==='All' ? MEDS.length : MEDS.filter(m=>m.form===f).length;
-  return `<button type="button" data-f="${f}" class="${f==='All'?'on':''}">${PLUR[f]}<i>${c}</i></button>`;
-}).join('');
-seg.addEventListener('click',e=>{
-  const b=e.target.closest('button'); if(!b) return;
-  st.form=b.dataset.f; st.page=1;
-  seg.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
-  render();
-});
-
-function render(){
-  const q = st.q.trim().toLowerCase();
-  const list = MEDS.filter(m => (st.form==='All'||m.form===st.form) && (!q || m.name.toLowerCase().includes(q)));
-  const per = st.per==='all' ? Math.max(list.length,1) : st.per;
-  const pages = Math.max(1, Math.ceil(list.length/per));
-  st.page = Math.min(st.page, pages);
-  const start = (st.page-1)*per, slice = list.slice(start, start+per);
-  $('tb').innerHTML = slice.map((m,i)=>`<tr><td class="n">${start+i+1}</td><td class="nm"><div class="nmw">${esc(m.name)}<span class="ft ${m.form}">${FORMS[m.form]}</span></div></td><td class="fc"><span class="ft ${m.form}">${FORMS[m.form]}</span></td><td class="r">${fmt(m.price)}</td></tr>`).join('');
-  $('empty').hidden = list.length>0;
-  $('info').textContent = list.length ? `${start+1}–${start+slice.length} of ${list.length}` : '0 items';
-  $('prev').disabled = st.page<=1; $('next').disabled = st.page>=pages;
-}
-$('q').addEventListener('input',e=>{st.q=e.target.value;st.page=1;render();});
-$('per').addEventListener('change',e=>{st.per=e.target.value==='all'?'all':+e.target.value;st.page=1;render();});
-const jump=()=>document.getElementById('medicines').scrollIntoView({block:'start'});
-$('prev').addEventListener('click',()=>{st.page--;render();jump();});
-$('next').addEventListener('click',()=>{st.page++;render();jump();});
-render();
+const $=id=>document.getElementById(id);
+if(PHONE){document.querySelectorAll('[data-tel]').forEach(a=>{a.href='tel:+91'+PHONE;});document.querySelectorAll('[data-telt]').forEach(e=>e.textContent='+91 '+PHONE);
+ const t=$('callTop');if(t){t.hidden=false;t.querySelector('span').textContent=PHONE;}
+ const r=$('contactRow');if(r)r.hidden=false;const f=$('footPhone');if(f){f.textContent='Phone: +91 '+PHONE;f.hidden=false;}}
+const y=$('yr');if(y)y.textContent=new Date().getFullYear();
+const b=$('mbtn'),m=$('menu');
+b.addEventListener('click',e=>{e.stopPropagation();const o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+document.addEventListener('click',e=>{if(!m.contains(e.target)){m.classList.remove('open');b.setAttribute('aria-expanded','false');}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){m.classList.remove('open');b.setAttribute('aria-expanded','false');}});
 }
 </script>
 </body>

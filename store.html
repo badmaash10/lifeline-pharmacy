@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Store details | Lifeline Pharmacy</title>
+
+<meta name="description" content="Lifeline Pharmacy, Sector 75, Noida. Demo website with sample details.">
+<meta name="theme-color" content="#0b2e27">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#0d1f1b;--soft:#4b5f59;--faint:#8a9b96;--line:#e3ebe8;--bg:#f5f8f7;--card:#fff;--deep:#0b2e27;--deep2:#114237;--brand:#0f6b55;--mint:#e7f3ee;--glow:#3ddc97}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font:16px/1.6 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:clip}
+.mono{font-family:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+a{color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<style>
+.bar{position:sticky;top:0;z-index:20;background:rgba(11,46,39,.92);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid rgba(255,255,255,.08)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.mark{display:flex;align-items:center;gap:11px;text-decoration:none;color:#fff;font-weight:800;font-size:17px;letter-spacing:-.01em}
+.cross{width:34px;height:34px;border-radius:10px;background:var(--glow);display:grid;place-items:center;flex:none}
+.cross svg{width:18px;height:18px}
+.nav{display:flex;gap:4px}
+.nav a{color:rgba(255,255,255,.78);text-decoration:none;font-size:14px;font-weight:600;padding:8px 12px;border-radius:8px}
+.nav a:hover{color:#fff;background:rgba(255,255,255,.08)}
+.callb{display:inline-flex;align-items:center;gap:8px;background:var(--glow);color:var(--deep);font-weight:700;font-size:14px;text-decoration:none;padding:9px 16px;border-radius:999px}
+.right{display:flex;align-items:center;gap:10px}
+.mbtn{display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:14px;font-weight:700;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:9px 15px;cursor:pointer;min-height:42px}
+.mbtn:hover{background:rgba(255,255,255,.14)}
+.menu{position:absolute;right:20px;top:68px;width:min(300px,calc(100vw - 40px));background:#fff;border-radius:18px;box-shadow:0 24px 60px -12px rgba(0,0,0,.45);padding:8px;display:none}
+.menu.open{display:block}
+.menu a{display:flex;justify-content:space-between;align-items:center;padding:13px 14px;border-radius:12px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15.5px}
+.menu a:hover{background:var(--mint)}
+.menu a.cur{background:var(--mint);color:var(--brand)}
+.menu a small{color:var(--faint);font-weight:500;font-size:13px}
+.bar .wrap{position:relative}
+@media (max-width:480px){.callb span{display:none}.callb{padding:10px}}
+</style>
+<div style="background:#3ddc97;color:#0b2e27;text-align:center;font-size:13px;font-weight:700;padding:7px 12px">Demo website. Licence numbers, pharmacist, phone and prices are sample data.</div>
+<header class="bar">
+  <div class="wrap">
+    <a class="mark" href="index.html"><span class="cross" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 2h6v7h7v6h-7v7H9v-7H2V9h7z" fill="#0b2e27"/></svg></span>Lifeline Pharmacy</a>
+    <div class="right"><a class="callb" id="callTop" data-tel href="#" hidden><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span></span></a><button class="mbtn" id="mbtn" aria-expanded="false" aria-controls="menu"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button></div><nav class="menu" id="menu" aria-label="Pages"><a href="index.html" class="">Home<small>Overview</small></a><a href="store.html" class="cur" aria-current="page">Store details<small>Licences & address</small></a><a href="pharmacist.html" class="">Pharmacist<small>Registered pharmacist</small></a><a href="medicines.html" class="">Medicines<small>Price list</small></a><a href="contact.html" class="">Contact<small>Call, visit, hours</small></a></nav>
+    
+  </div>
+</header>
+
+<style>.ph-hero{background:linear-gradient(160deg,var(--deep) 0%,#0a2620 100%);color:#fff;padding:52px 0 56px}.ph-hero .crumb{font-size:13.5px;color:rgba(255,255,255,.6)}.ph-hero .crumb a{color:rgba(255,255,255,.8);text-decoration:none}.ph-hero h1{font-size:clamp(32px,5vw,48px);font-weight:800;letter-spacing:-.03em;line-height:1.08;margin:10px 0 8px}.ph-hero p{color:rgba(255,255,255,.72);max-width:36em}</style>
+<section class="ph-hero"><div class="wrap"><div class="crumb"><a href="index.html">Home</a> / Store details</div><h1>Medical store details</h1><p>Drug licences, licensing authority and premises address. Sample details for this demo.</p></div></section><style>
+.sec{padding:72px 0 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.kick{font-size:13px;font-weight:700;color:var(--brand);margin-bottom:6px}
+h2{font-size:clamp(28px,4vw,38px);line-height:1.1;font-weight:800;letter-spacing:-.03em}
+.sub{color:var(--soft);font-size:16px;max-width:36em}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 1px 2px rgba(13,31,27,.04),0 12px 32px -18px rgba(13,31,27,.18)}
+.dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.dl div{padding:22px 26px;border-bottom:1px solid var(--line)}
+.dl div:nth-child(odd){border-right:1px solid var(--line)}
+.dl div.full{grid-column:1/-1;border-right:0}
+.dl div:last-child{border-bottom:0}
+.dl dt{font-size:13px;font-weight:600;color:var(--soft);margin-bottom:5px;display:flex;align-items:center;gap:8px}
+.dl dt svg{color:var(--brand);flex:none}
+.dl dd{font-size:16.5px;font-weight:600;line-height:1.45}
+.dl dd small{display:block;font-size:13.5px;font-weight:500;color:var(--soft);margin-top:3px}
+.dl dd a{color:var(--brand);text-decoration:none}
+.tag{display:inline-block;font-size:12px;font-weight:700;color:var(--brand);background:var(--mint);border-radius:6px;padding:2px 8px;margin-right:8px;vertical-align:2px}
+@media (max-width:700px){.dl{grid-template-columns:1fr}.dl div{border-right:0!important;padding:18px 20px}}
+</style>
+<section class="sec" id="store">
+  <div class="wrap">
+    
+    <dl class="panel dl">
+      <div><dt>Firm name</dt><dd>Lifeline Pharmacy</dd></div>
+      <div><dt>Proprietor / licensee</dt><dd>Proprietor name<small>Proprietorship</small></dd></div>
+      <div><dt>Drug licence, Form 20</dt><dd class="mono">RLF20UP20XXXXXXX<small style="font-family:'Plus Jakarta Sans',sans-serif">Drugs other than Schedules C, C(1) and X</small></dd></div>
+      <div><dt>Drug licence, Form 21</dt><dd class="mono">RLF21UP20XXXXXXX<small style="font-family:'Plus Jakarta Sans',sans-serif">Schedule C and C(1) drugs, excluding Schedule X</small></dd></div>
+      <div><dt>Licence validity</dt><dd>Sample validity</dd></div>
+      <div><dt>File no. / Site ID</dt><dd class="mono">UP/RL/F19/20XX/XXXXX<small style="font-family:'IBM Plex Mono',monospace">UP00XXXXX</small></dd></div>
+      <div class="full"><dt>Licensing authority</dt><dd>Food Safety and Drug Administration, Meerut Division, Uttar Pradesh</dd></div>
+      <div class="full" id="addrRow"><dt>Premises address</dt><dd>Shop No. XX, Sector 75, Noida, Gautam Buddha Nagar, Uttar Pradesh 201301</dd></div>
+      <div class="full" id="contactRow" hidden><dt>Contact number</dt><dd><a id="callRow" data-tel data-telt href="#"></a></dd></div>
+    </dl>
+  </div>
+</section>
+
+<style>
+footer{background:var(--deep);color:rgba(255,255,255,.7);margin-top:80px;font-size:14px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:32px;padding-top:48px;padding-bottom:36px}
+footer h4{color:#fff;font-size:14px;font-weight:700;margin-bottom:10px}
+footer .mark{margin-bottom:12px}
+footer p{line-height:1.65}
+footer .mono{font-size:13px;color:rgba(255,255,255,.82)}
+.copy{border-top:1px solid rgba(255,255,255,.1);padding:18px 20px;text-align:center;font-size:13px;color:rgba(255,255,255,.5)}
+@media (max-width:760px){footer .wrap{grid-template-columns:1fr;gap:24px}}
+</style>
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="mark" href="index.html"><span class="cross" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 2h6v7h7v6h-7v7H9v-7H2V9h7z" fill="#0b2e27"/></svg></span>Lifeline Pharmacy</a>
+      <p>Sector 75, Noida, Uttar Pradesh 201301</p>
+      <p id="footPhone" hidden></p>
+    </div>
+    <div>
+      <h4>Drug licences</h4>
+      <p class="mono">Form 20: RLF20UP20XXXXXXX<br>Form 21: RLF21UP20XXXXXXX</p>
+    </div>
+    <div>
+      <h4>Pharmacist</h4>
+      <p>Pharmacist Name, B. Pharma<br><span class="mono">REG/XXXXXX/XXXXXXX</span></p>
+    </div>
+  </div>
+  <div class="copy">© <span id="yr">2026</span> Lifeline Pharmacy, Noida</div>
+</footer>
+
+<script>
+{
+const PHONE = "9800000000";
+const $=id=>document.getElementById(id);
+if(PHONE){document.querySelectorAll('[data-tel]').forEach(a=>{a.href='tel:+91'+PHONE;});document.querySelectorAll('[data-telt]').forEach(e=>e.textContent='+91 '+PHONE);
+ const t=$('callTop');if(t){t.hidden=false;t.querySelector('span').textContent=PHONE;}
+ const r=$('contactRow');if(r)r.hidden=false;const f=$('footPhone');if(f){f.textContent='Phone: +91 '+PHONE;f.hidden=false;}}
+const y=$('yr');if(y)y.textContent=new Date().getFullYear();
+const b=$('mbtn'),m=$('menu');
+b.addEventListener('click',e=>{e.stopPropagation();const o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+document.addEventListener('click',e=>{if(!m.contains(e.target)){m.classList.remove('open');b.setAttribute('aria-expanded','false');}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){m.classList.remove('open');b.setAttribute('aria-expanded','false');}});
+}
+</script>
+</body>
+</html>
