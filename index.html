@@ -43,13 +43,38 @@ a{color:inherit}
 .menu a.cur{background:var(--mint);color:var(--brand)}
 .menu a small{color:var(--faint);font-weight:500;font-size:13px}
 .bar .wrap{position:relative}
+.nbtn{position:relative;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#fff;display:grid;place-items:center;cursor:pointer}
+.nbtn:hover{background:rgba(255,255,255,.14)}
+.nbadge{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;border-radius:999px;background:#ff5a5f;color:#fff;font-size:11.5px;font-weight:800;display:grid;place-items:center;padding:0 5px;border:2px solid #0b2e27}
+.npanel{position:absolute;right:20px;top:68px;width:min(380px,calc(100vw - 32px));background:#fff;border-radius:18px;box-shadow:0 24px 60px -12px rgba(0,0,0,.45);display:none;overflow:hidden;color:var(--ink)}
+.npanel.open{display:block}
+.nh{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-bottom:1px solid var(--line)}
+.nh b{font-size:16px;font-weight:800}
+.nh button{font:inherit;font-size:13px;font-weight:700;color:var(--brand);background:none;border:0;cursor:pointer;padding:6px}
+.ntabs{display:flex;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.ntabs button{font:inherit;font-size:13px;font-weight:600;border:1px solid var(--line);background:var(--bg);color:var(--soft);border-radius:999px;padding:5px 12px;cursor:pointer}
+.ntabs button.on{background:var(--deep);color:#fff;border-color:var(--deep)}
+.nlist{max-height:min(420px,60vh);overflow-y:auto}
+.ni{display:flex;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);cursor:pointer;position:relative}
+.ni:last-child{border:0}
+.ni:hover{background:#f7fbf9}
+.ni.unread{background:#f3faf6}
+.ni.unread::after{content:"";position:absolute;right:16px;top:20px;width:8px;height:8px;border-radius:50%;background:var(--brand)}
+.nic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;flex:none}
+.nic.out{background:#fbe9ee;color:#b4284f}.nic.low{background:#fdf1e4;color:#a5580f}.nic.new{background:#e7f3ee;color:#0f6b55}.nic.exp{background:#f1ecfa;color:#6342a6}
+.ni p{font-size:14px;line-height:1.4;padding-right:14px}
+.ni p strong{font-weight:700}
+.ni small{display:block;color:var(--faint);font-size:12.5px;margin-top:3px}
+.nft{padding:10px 18px;font-size:12px;color:var(--faint);border-top:1px solid var(--line);text-align:center}
+@media (max-width:480px){.npanel{right:16px;left:16px;width:auto}.mark{font-size:15px}}
+
 @media (max-width:480px){.callb span{display:none}.callb{padding:10px}}
 </style>
 <div style="background:#3ddc97;color:#0b2e27;text-align:center;font-size:13px;font-weight:700;padding:7px 12px">Demo website. Licence numbers, pharmacist, phone and prices are sample data.</div>
 <header class="bar">
   <div class="wrap">
     <a class="mark" href="index.html"><span class="cross" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 2h6v7h7v6h-7v7H9v-7H2V9h7z" fill="#0b2e27"/></svg></span>Lifeline Pharmacy</a>
-    <div class="right"><a class="callb" id="callTop" data-tel href="#" hidden><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span></span></a><button class="mbtn" id="mbtn" aria-expanded="false" aria-controls="menu"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button></div><nav class="menu" id="menu" aria-label="Pages"><a href="index.html" class="cur" aria-current="page">Home<small>Overview</small></a><a href="store.html" class="">Store details<small>Licences & address</small></a><a href="pharmacist.html" class="">Pharmacist<small>Registered pharmacist</small></a><a href="medicines.html" class="">Medicines<small>Price list</small></a><a href="contact.html" class="">Contact<small>Call, visit, hours</small></a></nav>
+    <div class="right"><a class="callb" id="callTop" data-tel href="#" hidden><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span></span></a><button class="nbtn" id="nbtn" aria-label="Notifications" aria-expanded="false" aria-controls="npanel"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg><span class="nbadge" id="nbadge">0</span></button><button class="mbtn" id="mbtn" aria-expanded="false" aria-controls="menu"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button></div><div class="npanel" id="npanel" role="dialog" aria-label="Notifications"><div class="nh"><b>Notifications</b><button id="nall">Mark all as read</button></div><div class="ntabs" id="ntabs"><button data-t="all" class="on">All</button><button data-t="stock">Stock alerts</button><button data-t="new">Consignments</button></div><div class="nlist" id="nlist"></div><div class="nft">Sample alerts for this demo</div></div><nav class="menu" id="menu" aria-label="Pages"><a href="index.html" class="cur" aria-current="page">Home<small>Overview</small></a><a href="store.html" class="">Store details<small>Licences & address</small></a><a href="pharmacist.html" class="">Pharmacist<small>Registered pharmacist</small></a><a href="medicines.html" class="">Medicines<small>Price list</small></a><a href="contact.html" class="">Contact<small>Call, visit, hours</small></a></nav>
     
   </div>
 </header>
@@ -167,6 +192,35 @@ const b=$('mbtn'),m=$('menu');
 b.addEventListener('click',e=>{e.stopPropagation();const o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
 document.addEventListener('click',e=>{if(!m.contains(e.target)){m.classList.remove('open');b.setAttribute('aria-expanded','false');}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){m.classList.remove('open');b.setAttribute('aria-expanded','false');}});
+}
+</script><script>
+{
+const IC={out:'<path d="M12 9v4M12 17h.01"/><circle cx="12" cy="12" r="9"/>',low:'<path d="M3 7l6 6 4-4 8 8"/><path d="M14 17h7v-7"/>',new:'<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/>',exp:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'};
+const N=[
+ {id:1,k:"out",g:"stock",h:"<strong>Allegra 120</strong> is out of stock.",s:"Reorder placed with distributor",t:"10 min ago"},
+ {id:2,k:"low",g:"stock",h:"<strong>Dolo 650</strong> is running low, 6 strips left.",s:"Expected to run out in 2 days",t:"35 min ago"},
+ {id:3,k:"new",g:"new",h:"New consignment received: <strong>Augmentin 625 Duo</strong>, 40 strips.",s:"Added to stock by store staff",t:"1 hr ago"},
+ {id:4,k:"low",g:"stock",h:"<strong>Montair LC</strong> is going out of stock soon, 4 strips left.",s:"Reorder suggested",t:"3 hr ago"},
+ {id:5,k:"new",g:"new",h:"New consignment added: <strong>Electral ORS</strong>, 120 sachets.",s:"Invoice #INV-2412 matched",t:"Yesterday"},
+ {id:6,k:"exp",g:"stock",h:"<strong>Benadryl DR</strong> batch B2207 expires in 30 days.",s:"Move to front shelf",t:"Yesterday"}
+];
+let read=new Set([5,6]);try{const r=JSON.parse(localStorage.getItem('llp_read')||'null');if(r)read=new Set(r);}catch(e){}
+const save=()=>{try{localStorage.setItem('llp_read',JSON.stringify([...read]))}catch(e){}};
+let tab='all';
+const $=id=>document.getElementById(id),btn=$('nbtn'),pan=$('npanel'),list=$('nlist'),badge=$('nbadge'),menu=$('menu'),mb=$('mbtn');
+function draw(){
+ const u=N.filter(n=>!read.has(n.id)).length;badge.textContent=u;badge.hidden=!u;btn.setAttribute('aria-label',`Notifications, ${u} unread`);
+ list.innerHTML=N.filter(n=>tab==='all'||n.g===tab).map(n=>`<div class="ni ${read.has(n.id)?'':'unread'}" data-id="${n.id}"><span class="nic ${n.k}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">${IC[n.k]}</svg></span><div><p>${n.h}</p><small>${n.s} · ${n.t}</small></div></div>`).join('');
+}
+btn.addEventListener('click',e=>{e.stopPropagation();const o=pan.classList.toggle('open');btn.setAttribute('aria-expanded',o);menu.classList.remove('open');mb.setAttribute('aria-expanded','false');});
+mb.addEventListener('click',()=>{pan.classList.remove('open');btn.setAttribute('aria-expanded','false');});
+pan.addEventListener('click',e=>e.stopPropagation());
+document.addEventListener('click',()=>{pan.classList.remove('open');btn.setAttribute('aria-expanded','false');});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){pan.classList.remove('open');btn.setAttribute('aria-expanded','false');}});
+list.addEventListener('click',e=>{const i=e.target.closest('.ni');if(!i)return;read.add(+i.dataset.id);save();draw();if(location.pathname.indexOf('medicines')<0&&false){}});
+$('nall').addEventListener('click',()=>{N.forEach(n=>read.add(n.id));save();draw();});
+$('ntabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.t;[...$('ntabs').children].forEach(x=>x.classList.toggle('on',x===b));draw();});
+draw();
 }
 </script>
 </body>
